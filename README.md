@@ -1,9 +1,11 @@
 # YellBook - Монголын Шар Ном
 
-![CI Status](https://github.com/Javhaa233/yellbook/actions/workflows/ci.yml/badge.svg)
+![Docker Build & Push](https://github.com/RealHuslen/yellbook/actions/workflows/docker-build-push.yml/badge.svg)
+![CI Status](https://github.com/RealHuslen/yellbook/actions/workflows/ci.yml/badge.svg)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-20.x-green.svg)](https://nodejs.org/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://docker.com/)
+[![ECR](https://img.shields.io/badge/AWS-ECR-orange.svg)](https://aws.amazon.com/ecr/)
 
 ШАР НОМ цахим систем - Монголын байгууллагуудын мэдээллийн сан
 
@@ -15,12 +17,13 @@ Nx monorepo архитектур ашиглан:
 - **Database**: PostgreSQL 16
 - **Cache**: Redis 7
 - **Containerization**: Docker multi-stage builds
-- **Registry**: AWS ECR
+- **Registry**: AWS ECR (Private)
 - **CI/CD**: GitHub Actions with Matrix build
 - **Auth**: NextAuth.js with GitHub OAuth
 - **AI**: OpenAI embeddings + semantic search
+- **Deployment**: AWS EKS (Kubernetes)
 
-## 🎯 Lab 6 Deliverables
+## 🎯 Lab 8 Deliverables: Docker & AWS ECR
 
 ### ✅ Dockerfiles (30 points)
 - **Dockerfile.api** - Fastify API with Prisma multi-stage build
@@ -30,21 +33,32 @@ Nx monorepo архитектур ашиглан:
 - Health checks included
 
 ### ✅ GitHub Actions CI/CD (30 points)
-- **Workflow**: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+- **Workflow**: [`.github/workflows/docker-build-push.yml`](.github/workflows/docker-build-push.yml)
 - **Matrix Strategy**: Parallel builds for API and Web
+- **Triggers**: Push to main/develop + Pull Requests
 - **Stages**:
-  1. **Lint & Build**: ESLint, TypeScript, Nx build
-  2. **Docker Build & Push**: Multi-architecture support
-  3. **Security Scan**: Trivy vulnerability scanning
-  4. **Health Check**: ECR image verification
+  1. **Checkout**: Code download
+  2. **AWS Auth**: OIDC authentication
+  3. **ECR Login**: Docker authentication
+  4. **Build**: Docker image creation
+  5. **Push**: ECR repository push
+  6. **Summary**: Build report generation
 
 ### ✅ AWS ECR Repositories (20 points)
-- **Region**: `ap-southeast-1`
-- **API Repository**: `<account-id>.dkr.ecr.ap-southeast-1.amazonaws.com/yellbook/api`
-- **Web Repository**: `<account-id>.dkr.ecr.ap-southeast-1.amazonaws.com/yellbook/web`
-- **Image Scanning**: Enabled on push
-- **Lifecycle Policy**: Keep last 10 images
-- **Tags**: Git SHA + `latest`
+
+**Account ID**: `1562990695530`
+**Region**: `ap-southeast-1`
+
+| Service | ECR URI |
+|---------|---------|
+| **API** | `1562990695530.dkr.ecr.ap-southeast-1.amazonaws.com/yellbook-api` |
+| **Web** | `1562990695530.dkr.ecr.ap-southeast-1.amazonaws.com/yellbook-web` |
+
+**Features**:
+- ✅ Image Scanning: Enabled
+- ✅ Immutable Tags: Enabled
+- ✅ Encryption: AES-256
+- ✅ Lifecycle Policy: Keep last 10 images
 
 ### ✅ Local Sanity Check (10 points)
 ```bash
